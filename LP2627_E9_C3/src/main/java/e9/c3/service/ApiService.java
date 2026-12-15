@@ -77,13 +77,38 @@ public class ApiService {
         }
     }
     
+    
     public void delete(String path, int expectedStatus) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + path))
                 .timeout(Duration.ofSeconds(5))
                 .DELETE()
                 .build();
-        
+
+        HttpResponse<Void> response = client.send(request, HttpResponse.BodyHandlers.discarding());
+        if (response.statusCode() != expectedStatus) {
+            throw new IOException("A API devolveu HTTP " + response.statusCode() + ".");
+        }
+    }
+    
+    public String pesquisarRecursos(String termo) throws IOException, InterruptedException {
+        String termoCodificado = URLEncoder.encode(termo, StandardCharsets.UTF_8);
+        return get("/api/recursos/pesquisar?termo=" + termoCodificado);
+    }
+    
+    public String listarRecursosDisponiveis() throws IOException, InterruptedException {
+        return get("/api/recursos/disponiveis");
+    }
+    
+    public void alterarEstadoRecurso(long id, String estadoJson) throws IOException, InterruptedException {
+        patch("/api/recursos/" + id + "/estado", estadoJson, 200);
+    }
+    
+    public void editarRecurso(long id, String updateJson) throws IOException, InterruptedException {
+        patch("/api/recursos/" + id, updateJson, 200);
+    }
+    
+    
         
     
     
