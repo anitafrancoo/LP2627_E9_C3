@@ -11,7 +11,7 @@ import java.time.Duration;
 
 public class ApiService {
 
-    private static final String BASE_URL = "http://localhost:8080";
+    private static final String BASE_URL = System.getProperty("api.url", "http://localhost:8080");
     private final HttpClient client = HttpClient.newHttpClient();
 
     public String get(String path) throws IOException, InterruptedException {
@@ -107,9 +107,28 @@ public class ApiService {
     public void editarRecurso(long id, String updateJson) throws IOException, InterruptedException {
         patch("/api/recursos/" + id, updateJson, 200);
     }
-    
-    
-        
-    
-    
+
+    public String listDiscounts() throws IOException, InterruptedException {
+        return get("/api/descontos");
+    }
+
+    public void deleteDiscount(java.util.UUID id) throws IOException, InterruptedException {
+        delete("/api/descontos/" + id, 204);
+    }
+
+    public void createDiscount(String json) throws IOException, InterruptedException {
+        post("/api/descontos", json);
+    }
+
+    public String listReturns() throws IOException, InterruptedException {
+        return get("/api/multas/devolucoes");
+    }
+
+    public String getFines(String id) throws IOException, InterruptedException {
+        return get("/api/multas/devolucoes/" + id);
+    }
+
+    public void validateReturn(String id, String json) throws IOException, InterruptedException {
+        put("/devolucoes/" + id + "/validar", json, 200);
+    }
 }

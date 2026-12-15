@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.FineController" spacing="10" fx:id="form">
+    <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
+    <Label text="Return fines" style="-fx-font-size: 17; -fx-font-weight: bold;"/>
+    <HBox spacing="10">
+        <Button fx:id="loadButton" text="Load Returns" onAction="#onLoadReturns"/>
+        <ComboBox fx:id="returnBox" promptText="Choose a return" onAction="#onSelect" prefWidth="315"/>
+        <Button fx:id="viewButton" text="View Fines" onAction="#onViewFines"/>
+    </HBox>
+    <Label fx:id="details" text="Load the returns to get started." wrapText="true"/>
+    <Separator/>
+    <Label text="Proof of return"/>
+    <TextField fx:id="proofField" promptText="Receipt reference"/>
+    <HBox spacing="18" alignment="CENTER_LEFT">
+        <CheckBox fx:id="damagedBox" text="Damaged resource"/>
+        <Button fx:id="validateButton" disable="true" text="Validate Return" onAction="#onValidateReturn"/>
+    </HBox>
+    <Label fx:id="fineResult" wrapText="true"/>
+</VBox>
