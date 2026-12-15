@@ -1,7 +1,5 @@
 package e9.c3.controller;
 
-import java.util.List;
-
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -31,15 +29,12 @@ public class DiscountController {
     private final ApiService api = new ApiService();
     private final ObjectMapper mapper = new ObjectMapper();
 
-    // The API expects the original resource codes.
-    private final List<String> codes = List.of("GABINETE", "SALA_AULA", "LABORATORIO",
-            "AUDITORIO", "INFORMATICA_TECNOLOGIA", "MULTIMEDIA_AUDIOVISUAL", "MOBILIARIO", "OUTROS");
-
     @FXML
     private void initialize() {
         deleteButton.disableProperty().bind(discountBox.valueProperty().isNull());
-        resourceTypeBox.getItems().addAll("Office", "Classroom", "Laboratory", "Auditorium",
-                "IT equipment", "Multimedia", "Furniture", "Other");
+        resourceTypeBox.getItems().addAll(
+                "GABINETE", "SALA_AULA", "LABORATORIO", "AUDITORIO",
+                "INFORMATICA_TECNOLOGIA", "MULTIMEDIA_AUDIOVISUAL", "MOBILIARIO", "OUTROS");
     }
 
     private String readForm() {
@@ -54,12 +49,12 @@ public class DiscountController {
             resultLabel.setText("Percentage must be between 0 and 100.");
             return null;
         }
-        int index = resourceTypeBox.getSelectionModel().getSelectedIndex();
-        if (index < 0) {
+        String resourceType = resourceTypeBox.getValue();
+        if (resourceType == null) {
             resultLabel.setText("Select a resource type.");
             return null;
         }
-        DiscountRequest discount = new DiscountRequest(percentage, codes.get(index));
+        DiscountRequest discount = new DiscountRequest(percentage, resourceType);
         try {
             return mapper.writeValueAsString(discount);
         } catch (JsonProcessingException e) {

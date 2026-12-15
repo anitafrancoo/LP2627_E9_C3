@@ -12,7 +12,7 @@
         </VBox>
         <VBox spacing="4">
             <Label text="Resource type"/>
-            <ComboBox fx:id="resourceTypeBox" promptText="Choose type" prefWidth="160"/>
+            <ComboBox fx:id="resourceTypeBox" promptText="Choose type" prefWidth="245"/>
         </VBox>
         <Button text="Preview" onAction="#onPreview"/>
         <Button fx:id="saveButton" text="Add Discount" onAction="#onAddDiscount"/>
