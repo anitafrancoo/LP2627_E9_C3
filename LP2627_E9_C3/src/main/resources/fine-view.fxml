@@ -16,7 +16,7 @@
     <TextField fx:id="proofField" promptText="Receipt reference"/>
     <HBox spacing="18" alignment="CENTER_LEFT">
         <CheckBox fx:id="damagedBox" text="Damaged resource"/>
-        <Button fx:id="validateButton" text="Validate Return" onAction="#onValidateReturn"/>
+        <Button fx:id="validateButton" disable="true" text="Validate Return" onAction="#onValidateReturn"/>
     </HBox>
     <Label fx:id="fineResult" wrapText="true"/>
 </VBox>
