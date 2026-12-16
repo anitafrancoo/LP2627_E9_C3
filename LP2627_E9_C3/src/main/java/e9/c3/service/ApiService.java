@@ -14,6 +14,7 @@ public class ApiService {
     private static final String BASE_URL = System.getProperty("api.url", "http://localhost:8080");
     private final HttpClient client = HttpClient.newHttpClient();
 
+
     public String get(String path) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + path))
@@ -61,7 +62,7 @@ public class ApiService {
             throw new IOException("A API devolveu HTTP " + response.statusCode() + ".");
         }
     }
-    
+ 
     public void patch(String path, String json, int expectedStatus) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + path))
@@ -84,6 +85,7 @@ public class ApiService {
                 .timeout(Duration.ofSeconds(5))
                 .DELETE()
                 .build();
+        
 //<<<<<<< HEAD =======
 
         HttpResponse<Void> response = client.send(request, HttpResponse.BodyHandlers.discarding());
@@ -108,6 +110,8 @@ public class ApiService {
     public void editarRecurso(long id, String updateJson) throws IOException, InterruptedException {
         patch("/api/recursos/" + id, updateJson, 200);
     }
+    
+    
 
     public String listDiscounts() throws IOException, InterruptedException {
         return get("/api/descontos");

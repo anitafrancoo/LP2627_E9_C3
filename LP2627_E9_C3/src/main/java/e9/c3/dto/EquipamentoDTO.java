@@ -1,5 +1,13 @@
 package e9.c3.dto;
 
-public class EquipamentoDTO {
-
-}
+public record EquipamentoDTO(
+		Long id, 
+		String nome, 
+		Double valor, 
+		String estado, 
+		String modelo,
+        String marca, 
+        String numeroSerie, 
+        Double caucao, 
+        String tipo, 
+        int contadorReservas) {}
