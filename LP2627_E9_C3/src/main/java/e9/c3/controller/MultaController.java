@@ -4,7 +4,7 @@ import java.util.Arrays;
 import java.util.Comparator;
 import java.util.Locale;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import e9.c3.dto.FineDTO;
+import e9.c3.dto.MultaDTO;
 import e9.c3.dto.ReturnRequest;
 import e9.c3.dto.ReturnSummaryDTO;
 import e9.c3.service.ApiService;
@@ -13,7 +13,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.VBox;
 
-public class FineController {
+public class MultaController {
     @FXML private VBox form;
     @FXML private ComboBox<ReturnSummaryDTO> returnBox;
     @FXML private TextField proofField;
@@ -85,12 +85,12 @@ public class FineController {
             fineResult.setText("Choose a return first.");
             return;
         }
-        Task<FineDTO[]> task = new Task<>() {
-            protected FineDTO[] call() throws Exception {
+        Task<MultaDTO[]> task = new Task<>() {
+            protected MultaDTO[] call() throws Exception {
                 if (request != null) {
                     api.validateReturn(item.id(), mapper.writeValueAsString(request));
                 }
-                return mapper.readValue(api.getFines(item.id()), FineDTO[].class);
+                return mapper.readValue(api.getFines(item.id()), MultaDTO[].class);
             }
         };
         task.setOnSucceeded(event -> {
@@ -114,13 +114,13 @@ public class FineController {
         new Thread(task).start();
     }
 
-    private void showFines(FineDTO[] fines) {
+    private void showFines(MultaDTO[] fines) {
         if (fines.length == 0) {
             fineResult.setText("No fines.");
             return;
         }
         String text = "";
-        for (FineDTO fine : fines) {
+        for (MultaDTO fine : fines) {
             String type = fine.type().equals("AVARIA") ? "Damage" : "Late return";
             text += String.format(Locale.UK, "%s: EUR %.2f%n", type, fine.amount());
             if (fine.warning() != null) text += fine.warning() + "\n";

@@ -2,7 +2,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.FineController" spacing="10" fx:id="form">
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.MultaController" spacing="10" fx:id="form">
     <padding><Insets top="14" right="16" bottom="14" left="16"/></padding>
     <Label text="Return fines" style="-fx-font-size: 17; -fx-font-weight: bold;"/>
     <HBox spacing="10">
