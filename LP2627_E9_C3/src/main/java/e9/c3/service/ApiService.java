@@ -11,7 +11,7 @@ import java.time.Duration;
 
 public class ApiService {
 
-    private static final String BASE_URL = "http://localhost:8080";
+    private static final String BASE_URL = System.getProperty("api.url", "http://localhost:8080");
     private final HttpClient client = HttpClient.newHttpClient();
 
     public String get(String path) throws IOException, InterruptedException {
@@ -77,12 +77,60 @@ public class ApiService {
         }
     }
     
+    
     public void delete(String path, int expectedStatus) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(BASE_URL + path))
                 .timeout(Duration.ofSeconds(5))
                 .DELETE()
                 .build();
-        
-    }        
+//<<<<<<< HEAD =======
+
+        HttpResponse<Void> response = client.send(request, HttpResponse.BodyHandlers.discarding());
+        if (response.statusCode() != expectedStatus) {
+            throw new IOException("A API devolveu HTTP " + response.statusCode() + ".");
+        }
+    }
+    
+    public String pesquisarRecursos(String termo) throws IOException, InterruptedException {
+        String termoCodificado = URLEncoder.encode(termo, StandardCharsets.UTF_8);
+        return get("/api/recursos/pesquisar?termo=" + termoCodificado);
+    }
+    
+    public String listarRecursosDisponiveis() throws IOException, InterruptedException {
+        return get("/api/recursos/disponiveis");
+    }
+    
+    public void alterarEstadoRecurso(long id, String estadoJson) throws IOException, InterruptedException {
+        patch("/api/recursos/" + id + "/estado", estadoJson, 200);
+    }
+    
+    public void editarRecurso(long id, String updateJson) throws IOException, InterruptedException {
+        patch("/api/recursos/" + id, updateJson, 200);
+    }
+
+    public String listDiscounts() throws IOException, InterruptedException {
+        return get("/api/descontos");
+    }
+
+    public void deleteDiscount(java.util.UUID id) throws IOException, InterruptedException {
+        delete("/api/descontos/" + id, 204);
+    }
+
+    public void createDiscount(String json) throws IOException, InterruptedException {
+        post("/api/descontos", json);
+    }
+
+    public String listReturns() throws IOException, InterruptedException {
+        return get("/api/multas/devolucoes");
+    }
+
+    public String getFines(String id) throws IOException, InterruptedException {
+        return get("/api/multas/devolucoes/" + id);
+    }
+
+    public void validateReturn(String id, String json) throws IOException, InterruptedException {
+        put("/devolucoes/" + id + "/validar", json, 200);
+    }
+//>>>>>>> branch 'main' of https://github.com/anitafrancoo/LP2627_E9_C3.git
 }
