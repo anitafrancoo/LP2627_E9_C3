@@ -9,8 +9,8 @@
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="460.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.MainController">
    <children>
       <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
-        <Tab text="Discounts"><fx:include source="discount-view.fxml"/></Tab>
-        <Tab text="Fines"><fx:include source="fine-view.fxml"/></Tab>
+        <Tab text="Discounts"><fx:include source="desconto-view.fxml"/></Tab>
+        <Tab text="Fines"><fx:include source="multa-view.fxml"/></Tab>
         <Tab text="Recursos"><VBox>
       <Button mnemonicParsing="false" onAction="#onListarRecursos" text="Listar Recursos" />
       <TableView fx:id="recursosTable" prefHeight="200.0" prefWidth="200.0">

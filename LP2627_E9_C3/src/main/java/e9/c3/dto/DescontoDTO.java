@@ -5,7 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public record DiscountDTO(UUID id, @JsonProperty("percentagem") double percentage,
+public record DescontoDTO(UUID id, @JsonProperty("percentagem") double percentage,
                           @JsonProperty("tipoRecurso") String resourceType) {
     @Override
     public String toString() {

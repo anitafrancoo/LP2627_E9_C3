@@ -2,7 +2,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
-<VBox fx:id="form" xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.DiscountController" spacing="10">
+<VBox fx:id="form" xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.DescontoController" spacing="10">
     <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
     <Label text="Add discount" style="-fx-font-size: 17; -fx-font-weight: bold;"/>
     <HBox spacing="12" alignment="BOTTOM_LEFT">

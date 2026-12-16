@@ -3,8 +3,8 @@ package e9.c3.controller;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
-import e9.c3.dto.DiscountRequest;
-import e9.c3.dto.DiscountDTO;
+import e9.c3.dto.DescontoRequest;
+import e9.c3.dto.DescontoDTO;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonBar;
 import javafx.scene.control.ButtonType;
@@ -17,11 +17,11 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-public class DiscountController {
+public class DescontoController {
     @FXML private TextField percentageField;
     @FXML private ComboBox<String> resourceTypeBox;
     @FXML private VBox form;
-    @FXML private ComboBox<DiscountDTO> discountBox;
+    @FXML private ComboBox<DescontoDTO> discountBox;
     @FXML private Button deleteButton;
     @FXML private Label listStatus;
     @FXML private Label resultLabel;
@@ -54,7 +54,7 @@ public class DiscountController {
             resultLabel.setText("Select a resource type.");
             return null;
         }
-        DiscountRequest discount = new DiscountRequest(percentage, resourceType);
+        DescontoRequest discount = new DescontoRequest(percentage, resourceType);
         try {
             return mapper.writeValueAsString(discount);
         } catch (JsonProcessingException e) {
@@ -101,9 +101,9 @@ public class DiscountController {
     private void onRefresh() {
         form.setDisable(true);
         listStatus.setText("Loading...");
-        Task<DiscountDTO[]> task = new Task<>() {
-            protected DiscountDTO[] call() throws Exception {
-                return mapper.readValue(api.listDiscounts(), DiscountDTO[].class);
+        Task<DescontoDTO[]> task = new Task<>() {
+            protected DescontoDTO[] call() throws Exception {
+                return mapper.readValue(api.listDiscounts(), DescontoDTO[].class);
             }
         };
         task.setOnSucceeded(event -> {
@@ -123,7 +123,7 @@ public class DiscountController {
 
     @FXML
     private void onDeleteDiscount() {
-        DiscountDTO selected = discountBox.getValue();
+        DescontoDTO selected = discountBox.getValue();
         if (selected == null) return;
 
         ButtonType delete = new ButtonType("Delete", ButtonBar.ButtonData.OTHER);
