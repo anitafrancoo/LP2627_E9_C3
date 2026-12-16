@@ -84,7 +84,5 @@ public class ApiService {
                 .DELETE()
                 .build();
         
-        
-    
-    
+    }        
 }
