@@ -50,6 +50,7 @@
         </columns>
       </TableView>
         </VBox></Tab>
+        <Tab text="Reservas"><fx:include source="reserva-view.fxml"/></Tab>
       </TabPane>
    </children>
 </VBox>

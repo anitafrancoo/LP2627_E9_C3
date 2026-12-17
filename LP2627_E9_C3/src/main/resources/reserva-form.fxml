@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="380.0" spacing="15.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="e9.c3.controller.ReservaFormController">
+   <padding>
+      <Insets top="20.0" right="20.0" bottom="20.0" left="20.0"/>
+   </padding>
+   <children>
+      <Label fx:id="tituloLabel" text="Nova reserva" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+      <GridPane hgap="10.0" vgap="10.0">
+         <columnConstraints>
+            <ColumnConstraints minWidth="100.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+         </columnConstraints>
+         <children>
+            <Label text="ID do recurso" GridPane.rowIndex="0"/>
+            <TextField fx:id="recursoIdField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="ID do cliente" GridPane.rowIndex="1"/>
+            <TextField fx:id="clienteIdField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="Data de início" GridPane.rowIndex="2"/>
+            <DatePicker fx:id="inicioPicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <Label text="Data de fim" GridPane.rowIndex="3"/>
+            <DatePicker fx:id="fimPicker" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+         </children>
+      </GridPane>
+      <HBox alignment="CENTER_RIGHT" spacing="10.0">
+         <children>
+            <Button fx:id="cancelarButton" text="Cancelar" onAction="#onCancelar" cancelButton="true"/>
+            <Button fx:id="guardarButton" text="Guardar" onAction="#onGuardar" defaultButton="true"/>
+         </children>
+      </HBox>
+   </children>
+</VBox>

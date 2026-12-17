@@ -9,6 +9,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
@@ -45,6 +46,28 @@ public class MenuClienteController {
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.initOwner(janela());
             alert.setHeaderText("Não foi possível abrir o login");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
+        }
+    }
+    
+    @FXML
+    private void onAbrirRecursosCliente() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/cliente-recursos-view.fxml")
+            );
+            Stage stage = new Stage();
+            stage.setTitle("Recursos — Cliente");
+            stage.setScene(new Scene(loader.load()));
+            if (lblBemVindo.getScene() != null) {
+                stage.initOwner(lblBemVindo.getScene().getWindow());
+                stage.initModality(Modality.WINDOW_MODAL);
+            }
+            stage.show();
+        } catch (IOException e) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setHeaderText("Erro ao abrir a janela de recursos");
             alert.setContentText(e.getMessage());
             alert.showAndWait();
         }

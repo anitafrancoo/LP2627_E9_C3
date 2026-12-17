@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.ReservaController">
+   <top>
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER_LEFT">
+         <children>
+            <Label text="Reservas">
+            <Pane prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+               <padding>
+                  <Insets top="10.0" />
+               </padding>
+            </Label>
+            <Button fx:id="atualizarButton" mnemonicParsing="false" onAction="#onAtualizar" text="Atualizar" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <TableView fx:id="reservasTable" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+        <columns>
+          <TableColumn fx:id="reservaIdColumn" prefWidth="75.0" text="ID" />
+            <TableColumn fx:id="recursoColumn" prefWidth="75.0" text="Recurso" />
+            <TableColumn fx:id="clienteColumn" prefWidth="75.0" text="Cliente" />
+            <TableColumn fx:id="inicioColumn" prefWidth="75.0" text="Inicio" />
+            <TableColumn fx:id="fimColumn" prefWidth="75.0" text="Fim" />
+            <TableColumn fx:id="estadoColumn" prefWidth="75.0" text="Estado" />
+            <TableColumn fx:id="precoColumn" prefWidth="75.0" text="Preço Final" />
+        </columns>
+      </TableView>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_RIGHT" prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER_RIGHT">
+         <padding>
+            <Insets top="10.0" />
+         </padding>
+         <children>
+            <Button fx:id="novaButton" mnemonicParsing="false" onAction="#onNova" text="Nova" />
+            <Button fx:id="reagendarButton" mnemonicParsing="false" onAction="#onReagendar" text="Reagendar" />
+            <Button fx:id="devolverButton" mnemonicParsing="false" onAction="#onDevolver" text="Devolver" />
+            <Button mnemonicParsing="false" onAction="#onValidar" text="Validar devolução" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
