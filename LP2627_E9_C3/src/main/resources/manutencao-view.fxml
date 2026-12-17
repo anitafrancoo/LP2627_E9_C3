@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<VBox spacing="10" prefWidth="900" prefHeight="680"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="e9.c3.controller.ManutencaoController">
+   <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+   <GridPane hgap="10" vgap="8">
+      <Label text="Equipamento *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+      <ComboBox fx:id="equipamentoCombo" prefWidth="320" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+      <Label text="Motivo *" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+      <TextArea fx:id="motivoArea" prefRowCount="2" prefWidth="320" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+      <Label text="Data de início *" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+      <DatePicker fx:id="inicioPicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+      <Label text="Conclusão prevista" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+      <DatePicker fx:id="previstaPicker" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+      <Label text="Custo (€)" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+      <TextField fx:id="custoField" promptText="0" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+      <Label text="Observações" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+      <TextArea fx:id="observacoesArea" prefRowCount="2" prefWidth="320" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+   </GridPane>
+
+   <Button fx:id="registarButton" text="Registar manutenção" onAction="#onRegistar"/>
+
+   <Label text="Manutenções registadas" style="-fx-font-weight: bold;"/>
+
+   <TableView fx:id="manutencoesTable" VBox.vgrow="ALWAYS">
+      <columns>
+         <TableColumn fx:id="equipamentoColumn" text="Equipamento" prefWidth="140"/>
+         <TableColumn fx:id="inicioColumn" text="Início" prefWidth="95"/>
+         <TableColumn fx:id="previstaColumn" text="Prevista" prefWidth="95"/>
+         <TableColumn fx:id="fimColumn" text="Fim" prefWidth="95"/>
+         <TableColumn fx:id="motivoColumn" text="Motivo" prefWidth="230"/>
+         <TableColumn fx:id="custoColumn" text="Custo" prefWidth="80"/>
+         <TableColumn fx:id="situacaoColumn" text="Situação" prefWidth="100"/>
+      </columns>
+   </TableView>
+
+   <HBox spacing="10">
+      <Button text="Atualizar lista" onAction="#onAtualizar"/>
+      <Button fx:id="concluirButton" text="Marcar como concluída" onAction="#onConcluir"/>
+      <Button fx:id="eliminarButton" text="Eliminar concluída" onAction="#onEliminar"/>
+   </HBox>
+</VBox>

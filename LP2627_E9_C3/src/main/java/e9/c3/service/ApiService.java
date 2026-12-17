@@ -89,7 +89,6 @@ public class ApiService {
                 .DELETE()
                 .build();
         
-//<<<<<<< HEAD =======
 
         HttpResponse<Void> response = client.send(request, HttpResponse.BodyHandlers.discarding());
         if (response.statusCode() != expectedStatus) {
@@ -114,13 +113,12 @@ public class ApiService {
     public void editarRecurso(long id, String updateJson) throws IOException, InterruptedException {
         patch("/api/recursos/" + id, updateJson, 200);
     }
-    
+
     public void criarEspaco(String espacoJson) throws IOException, InterruptedException {
         post("/api/espacos", espacoJson);
     }
     
-    
-
+   
     public String listDiscounts() throws IOException, InterruptedException {
         return get("/api/descontos");
     }
@@ -144,7 +142,7 @@ public class ApiService {
     public void validateReturn(String id, String json) throws IOException, InterruptedException {
         put("/devolucoes/" + id + "/validar", json, 200);
     }
-//>>>>>>> branch 'main' of https://github.com/anitafrancoo/LP2627_E9_C3.git
+
   
     public record Resposta(int status, String corpo) {
         public boolean sucesso() {
@@ -174,7 +172,13 @@ public class ApiService {
             }
         } catch (Exception e) {
         }
-        return "A API devolveu HTTP " + resposta.status() + ".";
+        return switch (resposta.status()) {
+        case 400 -> "Pedido inválido ou operação não permitida.";
+        case 403 -> "Sem permissão para esta operação.";
+        case 404 -> "Registo não encontrado.";
+        case 500 -> "Erro interno da API (ex.: o registo está associado a outros dados).";
+        default -> "A API devolveu HTTP " + resposta.status() + ".";
+    };
     }
 
     // quando nem chegou a haver resposta, api desligada / timeout
@@ -182,4 +186,5 @@ public class ApiService {
         return "Não foi possível contactar a API em " + BASE_URL
                 + ". Confirma que está a correr.";
     }
+
 }
