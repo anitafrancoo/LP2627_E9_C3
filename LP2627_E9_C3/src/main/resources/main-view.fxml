@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="460.0" prefWidth="650.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.MainController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.MainController">
 	<top>
       <HBox alignment="CENTER_LEFT" spacing="10">
          <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
@@ -41,7 +41,8 @@
       <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
         <Tab text="Discounts"><fx:include source="desconto-view.fxml"/></Tab>
         <Tab text="Fines"><fx:include source="multa-view.fxml"/></Tab>
-        <Tab text="Recursos"><VBox>
+        <Tab text="Recursos">
+        <VBox>
       <Button mnemonicParsing="false" onAction="#onListarRecursos" text="Listar Recursos" />
       <TableView fx:id="recursosTable" prefHeight="200.0" prefWidth="200.0">
         <columns>
@@ -49,7 +50,10 @@
           <TableColumn fx:id="nomeColumn" prefWidth="75.0" text="Nome" />
         </columns>
       </TableView>
-        </VBox></Tab>
+        </VBox>
+        </Tab>
+         <Tab text="Equipamentos"><fx:include source="equipamento-view.fxml"/></Tab>
+         <Tab text="Manutenções"><fx:include source="manutencao-view.fxml"/></Tab>
         <Tab text="Reservas"><fx:include source="reserva-view.fxml"/></Tab>
       </TabPane>
    </children>

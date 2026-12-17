@@ -14,7 +14,6 @@
    <children>
       <Label fx:id="lblBemVindo" text="Administrador" />
       <Button onAction="#onGestaoRecursos" text="Recursos, descontos e multas" />
-      <Button onAction="#onEquipamentos" text="Equipamentos" />
       <Button onAction="#onManutencoes" text="Manutenções" />
       <Button onAction="#onTerminarSessao" text="Terminar sessão" />
    </children>
