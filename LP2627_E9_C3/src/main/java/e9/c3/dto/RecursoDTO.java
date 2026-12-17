@@ -11,5 +11,5 @@ public record RecursoDTO(
         Integer contadorReservas,
         Integer capacidade,
         String localizacao,
-        TipoEspaco tipo
+        TipoEspaco tipo 
 ) {}

@@ -9,6 +9,9 @@ import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 public class ApiService {
 
     private static final String BASE_URL = System.getProperty("api.url", "http://localhost:8080");
@@ -134,4 +137,49 @@ public class ApiService {
     public void validateReturn(String id, String json) throws IOException, InterruptedException {
         put("/devolucoes/" + id + "/validar", json, 200);
     }
+
+  
+    public record Resposta(int status, String corpo) {
+        public boolean sucesso() {
+            return status >= 200 && status < 300;
+        }
+    }
+
+    public Resposta postComResposta(String path, String json) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + path))
+                .timeout(Duration.ofSeconds(5))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        return new Resposta(response.statusCode(), response.body());
+    }
+
+    // mensagem da api para o utilizador se existir
+    public static String mensagemDeErro(Resposta resposta) {
+        try {
+            JsonNode no = new ObjectMapper().readTree(resposta.corpo());
+            if (no.hasNonNull("message") && !no.get("message").asText().isBlank()) {
+                return no.get("message").asText();
+            }
+        } catch (Exception e) {
+        }
+        return switch (resposta.status()) {
+        case 400 -> "Pedido inválido ou operação não permitida.";
+        case 403 -> "Sem permissão para esta operação.";
+        case 404 -> "Registo não encontrado.";
+        case 500 -> "Erro interno da API (ex.: o registo está associado a outros dados).";
+        default -> "A API devolveu HTTP " + resposta.status() + ".";
+    };
+    }
+
+    // quando nem chegou a haver resposta, api desligada / timeout
+    public static String mensagemSemLigacao(Throwable erro) {
+        return "Não foi possível contactar a API em " + BASE_URL
+                + ". Confirma que está a correr.";
+    }
+
 }
