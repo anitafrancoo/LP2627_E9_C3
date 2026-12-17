@@ -97,6 +97,7 @@ public class ApiService {
     }
     
     public String pesquisarRecursos(String termo) throws IOException, InterruptedException {
+    	//codificar o termo para nao partir se existirem caracteres especiais
         String termoCodificado = URLEncoder.encode(termo, StandardCharsets.UTF_8);
         return get("/api/recursos/pesquisar?termo=" + termoCodificado);
     }
@@ -112,8 +113,12 @@ public class ApiService {
     public void editarRecurso(long id, String updateJson) throws IOException, InterruptedException {
         patch("/api/recursos/" + id, updateJson, 200);
     }
-    
 
+    public void criarEspaco(String espacoJson) throws IOException, InterruptedException {
+        post("/api/espacos", espacoJson);
+    }
+    
+   
     public String listDiscounts() throws IOException, InterruptedException {
         return get("/api/descontos");
     }
