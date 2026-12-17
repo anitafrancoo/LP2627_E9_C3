@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox alignment="CENTER" spacing="10.0" prefWidth="420.0"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="e9.c3.controller.RegistoController">
+   <padding>
+      <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
+   </padding>
+   <children>
+      <Label text="Tipo de conta" />
+      <ComboBox fx:id="cbTipo" prefWidth="200.0" />
+      <Label text="Nome" />
+      <TextField fx:id="txtNome" />
+      <Label text="Email" />
+      <TextField fx:id="txtEmail" />
+      <Label text="Password (8 a 16 caracteres, 1 número e 1 caracter especial)" />
+      <PasswordField fx:id="txtPassword" />
+      <Label text="Número de cliente" />
+      <TextField fx:id="txtNumeroCliente" />
+      <HBox alignment="CENTER" spacing="10.0">
+         <children>
+            <Button fx:id="btnGravar" onAction="#onGravar" text="Criar conta" />
+            <Button onAction="#onCancelar" text="Cancelar" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

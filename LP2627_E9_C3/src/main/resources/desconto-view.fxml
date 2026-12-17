@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<VBox fx:id="form" xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.DescontoController" spacing="10">
+    <padding><Insets top="12" right="16" bottom="12" left="16"/></padding>
+    <Label text="Add discount" style="-fx-font-size: 17; -fx-font-weight: bold;"/>
+    <HBox spacing="12" alignment="BOTTOM_LEFT">
+        <VBox spacing="4">
+            <Label text="Percentage (%)"/>
+            <TextField fx:id="percentageField" promptText="0 - 100" prefWidth="110"/>
+        </VBox>
+        <VBox spacing="4">
+            <Label text="Resource type"/>
+            <ComboBox fx:id="resourceTypeBox" promptText="Choose type" prefWidth="245"/>
+        </VBox>
+        <Button text="Preview" onAction="#onPreview"/>
+        <Button fx:id="saveButton" text="Add Discount" onAction="#onAddDiscount"/>
+    </HBox>
+    <Label fx:id="resultLabel" wrapText="true" text="Use Preview to check the request without saving."/>
+    <Separator/>
+    <Label text="Saved discounts" style="-fx-font-size: 17; -fx-font-weight: bold;"/>
+    <HBox spacing="10">
+        <Button fx:id="refreshButton" text="Refresh" onAction="#onRefresh"/>
+        <ComboBox fx:id="discountBox" prefWidth="335" promptText="Choose a discount"/>
+        <Button fx:id="deleteButton" text="Delete Discount" onAction="#onDeleteDiscount"/>
+    </HBox>
+    <Label fx:id="listStatus" text="Click Refresh to load saved discounts." wrapText="true"/>
+</VBox>

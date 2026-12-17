@@ -1,0 +1,80 @@
+package e9.c3.controller;
+
+import java.io.IOException;
+
+import e9.c3.util.Sessao;
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Label;
+import javafx.stage.Stage;
+import javafx.stage.Window;
+
+public class MenuAdminController {
+
+    @FXML
+    private Label lblBemVindo;
+
+    @FXML
+    private void initialize() {
+        if (Sessao.estaAutenticado()) {
+            lblBemVindo.setText("Administrador: " + Sessao.getUtilizador().nome());
+        }
+    }
+
+    // Abre o ecrã de gestão de recursos
+    @FXML
+    private void onGestaoRecursos() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/main-view.fxml")
+            );
+
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Gestão de recursos");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            mostrarErro("Não foi possível abrir o ecrã de gestão", e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onTerminarSessao() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                getClass().getResource("/login-view.fxml")
+            );
+
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Login");
+            stage.setScene(new Scene(root));
+            stage.show();
+
+            Sessao.terminar();
+            ((Stage) janela()).close();
+
+        } catch (IOException e) {
+            mostrarErro("Não foi possível abrir o login", e.getMessage());
+        }
+    }
+
+    private void mostrarErro(String cabecalho, String mensagem) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.initOwner(janela());
+        alert.setHeaderText(cabecalho);
+        alert.setContentText(mensagem);
+        alert.showAndWait();
+    }
+
+    private Window janela() {
+        return lblBemVindo.getScene().getWindow();
+    }
+}
