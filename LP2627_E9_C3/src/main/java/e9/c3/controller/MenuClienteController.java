@@ -87,6 +87,31 @@ public class MenuClienteController {
                     e.getMessage());
         }
     }
+    
+    @FXML
+    private void onReservarRecurso() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/reserva-form.fxml"));
+            Parent root = loader.load();
+
+            ReservaFormController controller = loader.getController();
+            controller.setClienteAutenticado();
+
+            Stage stage = new Stage();
+            stage.setTitle("Nova reserva");
+            stage.setScene(new Scene(root));
+            stage.initOwner(janela());
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.showAndWait();
+
+            if (controller.isGuardado()) {
+                new Alert(Alert.AlertType.INFORMATION, "Reserva criada com sucesso!" ).showAndWait();
+            }
+
+        } catch (IOException e) {
+            mostrarErro("Erro ao abrir a reserva", e.getMessage());
+        }
+    }
 
     private Window janela() {
         return lblBemVindo.getScene().getWindow();

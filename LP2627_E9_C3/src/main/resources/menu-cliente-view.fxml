@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
@@ -27,6 +26,9 @@
 
         <Button text="Consultar recursos"
                 onAction="#onAbrirRecursosCliente"/>
+                
+        <Button text="Reservar recurso"
+        		onAction="#onReservarRecurso"/>
 
         <Button text="Terminar sessão"
                 onAction="#onTerminarSessao"/>

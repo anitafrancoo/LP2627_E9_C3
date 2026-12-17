@@ -9,6 +9,7 @@ import e9.c3.dto.CriarReservaRequest;
 import e9.c3.dto.ReagendarReservaRequest;
 import e9.c3.dto.ReservaDTO;
 import e9.c3.service.ApiService;
+import e9.c3.util.Sessao;
 import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -50,6 +51,11 @@ public class ReservaFormController {
         //as datas chegam como texto ("2026-12-10") e o DatePicker precisa de LocalDate
         inicioPicker.setValue(LocalDate.parse(reserva.dataInicio()));
         fimPicker.setValue(LocalDate.parse(reserva.dataFim()));
+    }
+    
+    public void setClienteAutenticado() {
+        clienteIdField.setText(String.valueOf(Sessao.getUtilizador().id()));
+        clienteIdField.setDisable(true);
     }
 
     @FXML
