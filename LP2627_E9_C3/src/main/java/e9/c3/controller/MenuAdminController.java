@@ -40,6 +40,7 @@ public class MenuAdminController {
             stage.show();
 
         } catch (IOException e) {
+        	e.printStackTrace();
             mostrarErro("Não foi possível abrir o ecrã de gestão", e.getMessage());
         }
     }

@@ -7,7 +7,7 @@
 
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.MainController">
-	<top>
+
       <HBox alignment="CENTER_LEFT" spacing="10">
          <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
          <Label text="Equipamentos"/>
@@ -16,8 +16,7 @@
          <ComboBox fx:id="filtroMarca" onAction="#onFiltrar" prefWidth="170"/>
          <Button text="Atualizar" onAction="#onAtualizar"/>
       </HBox>
-   </top>
-   <center>
+
       <TableView fx:id="equipamentosTable">
          <columns>
             <TableColumn fx:id="idColumn" text="ID"/>
@@ -27,8 +26,8 @@
             <TableColumn fx:id="estadoColumn" text="Estado"/>
          </columns>
       </TableView>
-   </center>
-   <bottom>
+
+
       <HBox alignment="CENTER_RIGHT" spacing="10">
          <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
          <Button fx:id="detalheButton" text="Detalhe" onAction="#onDetalhe"/>
@@ -36,7 +35,7 @@
          <Button fx:id="manutencaoButton" text="Colocar em manutenção" onAction="#onManutencao"/>
          <Button fx:id="eliminarButton" text="Eliminar" onAction="#onEliminar"/>
       </HBox>
-   </bottom>
+
    <children>
       <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
         <Tab text="Discounts"><fx:include source="desconto-view.fxml"/></Tab>
