@@ -1,59 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
-<?import javafx.geometry.Insets?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.layout.VBox?>
-
-
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="720.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.MainController">
-
-      <HBox alignment="CENTER_LEFT" spacing="10">
-         <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
-         <Label text="Equipamentos"/>
-         <Pane HBox.hgrow="ALWAYS"/>
-         <Label fx:id="utilizadorLabel"/>
-         <ComboBox fx:id="filtroMarca" onAction="#onFiltrar" prefWidth="170"/>
-         <Button text="Atualizar" onAction="#onAtualizar"/>
-      </HBox>
-
-      <TableView fx:id="equipamentosTable">
-         <columns>
-            <TableColumn fx:id="idColumn" text="ID"/>
-            <TableColumn fx:id="nomeColumn" text="Nome"/>
-            <TableColumn fx:id="marcaColumn" text="Marca"/>
-            <TableColumn fx:id="modeloColumn" text="Modelo"/>
-            <TableColumn fx:id="estadoColumn" text="Estado"/>
-         </columns>
-      </TableView>
-
-
-      <HBox alignment="CENTER_RIGHT" spacing="10">
-         <padding><Insets top="10" right="10" bottom="10" left="10"/></padding>
-         <Button fx:id="detalheButton" text="Detalhe" onAction="#onDetalhe"/>
-         <Button fx:id="novoButton" text="Novo" onAction="#onNovo"/>
-         <Button fx:id="manutencaoButton" text="Colocar em manutenção" onAction="#onManutencao"/>
-         <Button fx:id="eliminarButton" text="Eliminar" onAction="#onEliminar"/>
-      </HBox>
-
+<VBox prefWidth="950" prefHeight="720"
+      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="e9.c3.controller.MainController">
    <children>
       <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
-        <Tab text="Discounts"><fx:include source="desconto-view.fxml"/></Tab>
-        <Tab text="Fines"><fx:include source="multa-view.fxml"/></Tab>
-        <Tab text="Recursos">
-        <VBox>
-      <Button mnemonicParsing="false" onAction="#onListarRecursos" text="Listar Recursos" />
-      <TableView fx:id="recursosTable" prefHeight="200.0" prefWidth="200.0">
-        <columns>
-          <TableColumn fx:id="idColumn" prefWidth="75.0" text="ID" />
-          <TableColumn fx:id="nomeColumn" prefWidth="75.0" text="Nome" />
-        </columns>
-      </TableView>
-        </VBox>
-        </Tab>
+         <Tab text="Discounts"><fx:include source="desconto-view.fxml"/></Tab>
+         <Tab text="Fines"><fx:include source="multa-view.fxml"/></Tab>
+         <Tab text="Recursos">
+            <VBox>
+               <Button mnemonicParsing="false" onAction="#onListarRecursos" text="Listar Recursos"/>
+               <TableView fx:id="recursosTable" prefHeight="200.0" prefWidth="200.0">
+                  <columns>
+                     <TableColumn fx:id="idColumn" prefWidth="75.0" text="ID"/>
+                     <TableColumn fx:id="nomeColumn" prefWidth="75.0" text="Nome"/>
+                  </columns>
+               </TableView>
+            </VBox>
+         </Tab>
          <Tab text="Equipamentos"><fx:include source="equipamento-view.fxml"/></Tab>
-         <Tab text="Manutenções"><fx:include source="manutencao-view.fxml"/></Tab>
-        <Tab text="Reservas"><fx:include source="reserva-view.fxml"/></Tab>
+         <Tab text="Reservas"><fx:include source="reserva-view.fxml"/></Tab>
       </TabPane>
    </children>
 </VBox>
