@@ -86,7 +86,6 @@ public class ApiService {
                 .DELETE()
                 .build();
         
-//<<<<<<< HEAD =======
 
         HttpResponse<Void> response = client.send(request, HttpResponse.BodyHandlers.discarding());
         if (response.statusCode() != expectedStatus) {
@@ -110,7 +109,6 @@ public class ApiService {
     public void editarRecurso(long id, String updateJson) throws IOException, InterruptedException {
         patch("/api/recursos/" + id, updateJson, 200);
     }
-    
     
 
     public String listDiscounts() throws IOException, InterruptedException {
@@ -136,5 +134,4 @@ public class ApiService {
     public void validateReturn(String id, String json) throws IOException, InterruptedException {
         put("/devolucoes/" + id + "/validar", json, 200);
     }
-//>>>>>>> branch 'main' of https://github.com/anitafrancoo/LP2627_E9_C3.git
 }
