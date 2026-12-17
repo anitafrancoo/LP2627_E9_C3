@@ -117,9 +117,9 @@ public class ManutencaoController {
             @Override
             protected Dados call() throws Exception {
                 List<ManutencaoDTO> manutencoes = objectMapper.readValue(
-                        api.get("/api/manutencoes"), new TypeReference<List<ManutencaoDTO>>() {});
+                        api.listarManutencoes(), new TypeReference<List<ManutencaoDTO>>() {});
                 List<EquipamentoDTO> equipamentos = objectMapper.readValue(
-                        api.get("/api/equipamentos"), new TypeReference<List<EquipamentoDTO>>() {});
+                        api.listarEquipamentos(), new TypeReference<List<EquipamentoDTO>>() {});
                 return new Dados(manutencoes, equipamentos);
             }
         };
@@ -132,7 +132,6 @@ public class ManutencaoController {
                 nomes.put(eq.id(), eq.nome());
             }
 
-            // só equipamentos disponíveis podem ir para manutenção
             equipamentoCombo.getItems().setAll(d.equipamentos().stream()
                     .filter(eq -> "DISPONIVEL".equals(eq.estado()))
                     .toList());
@@ -193,14 +192,14 @@ public class ManutencaoController {
                 custo,
                 observacoesArea.getText().strip());
 
-        String path = "/api/manutencoes/equipamento/" + equipamento.id()
-                + "/utilizador/" + Sessao.getUtilizador().id();
+        long equipamentoId = equipamento.id();
+        java.util.UUID adminId = Sessao.getUtilizador().id();
 
         Task<ApiService.Resposta> task = new Task<>() {
             @Override
             protected ApiService.Resposta call() throws Exception {
                 String json = objectMapper.writeValueAsString(pedido);
-                return api.postComResposta(path, json);
+                return api.registarManutencao(equipamentoId, adminId, json);
             }
         };
 
@@ -234,18 +233,24 @@ public class ManutencaoController {
 
         if (!confirmar("Concluir manutenção?", "O equipamento voltará a ficar disponível.")) return;
 
-        Task<Void> task = new Task<>() {
+        Task<ApiService.Resposta> task = new Task<>() {
             @Override
-            protected Void call() throws Exception {
-                api.put("/api/manutencoes/" + sel.id() + "/concluir", "", 200);
-                return null;
+            protected ApiService.Resposta call() throws Exception {
+                return api.concluirManutencao(sel.id());
             }
         };
 
-        task.setOnSucceeded(event -> onAtualizar());
+        task.setOnSucceeded(event -> {
+            ApiService.Resposta r = task.getValue();
+            if (!r.sucesso()) {
+                mostrarErro("Não foi possível concluir a manutenção", ApiService.mensagemDeErro(r));
+                return;
+            }
+            onAtualizar();
+        });
 
-        task.setOnFailed(event -> mostrarErro("Não foi possível concluir a manutenção",
-                textoErro(task.getException())));
+        task.setOnFailed(event -> mostrarErro("Sem ligação à API",
+                ApiService.mensagemSemLigacao(task.getException())));
 
         Thread worker = new Thread(task, "concluir-manutencao");
         worker.setDaemon(true);
@@ -264,19 +269,25 @@ public class ManutencaoController {
         }
         if (!confirmar("Eliminar manutenção?", "Esta operação não pode ser anulada.")) return;
 
-        Task<Void> task = new Task<>() {
+        Task<ApiService.Resposta> task = new Task<>() {
             @Override
-            protected Void call() throws Exception {
-                api.delete("/api/manutencoes/" + sel.id(), 204);
-                return null;
+            protected ApiService.Resposta call() throws Exception {
+                return api.eliminarManutencao(sel.id());
             }
         };
 
-        task.setOnSucceeded(event -> onAtualizar());
+        task.setOnSucceeded(event -> {
+            ApiService.Resposta r = task.getValue();
+            if (!r.sucesso()) {
+                mostrarErro("Não foi possível eliminar a manutenção", ApiService.mensagemDeErro(r));
+                return;
+            }
+            onAtualizar();
+        });
 
-        task.setOnFailed(event -> mostrarErro("Não foi possível eliminar a manutenção",
-                textoErro(task.getException())));
-
+        task.setOnFailed(event -> mostrarErro("Sem ligação à API",
+                ApiService.mensagemSemLigacao(task.getException())));
+        
         Thread worker = new Thread(task, "delete-manutencao");
         worker.setDaemon(true);
         worker.start();

@@ -117,7 +117,60 @@ public class ApiService {
     public void criarEspaco(String espacoJson) throws IOException, InterruptedException {
         post("/api/espacos", espacoJson);
     }
+    // -- Equipamentos e Manutenções --
     
+    public Resposta putComResposta(String path, String json) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + path))
+                .timeout(Duration.ofSeconds(5))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .PUT(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+        HttpResponse<String> r = client.send(request, HttpResponse.BodyHandlers.ofString());
+        return new Resposta(r.statusCode(), r.body());
+    }
+    
+    public Resposta deleteComResposta(String path) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + path))
+                .timeout(Duration.ofSeconds(5))
+                .header("Accept", "application/json")
+                .DELETE()
+                .build();
+        HttpResponse<String> r = client.send(request, HttpResponse.BodyHandlers.ofString());
+        return new Resposta(r.statusCode(), r.body());
+    }
+    
+ // --- Equipamentos ---
+    
+    public String listarEquipamentos() throws IOException, InterruptedException {
+        return get("/api/equipamentos");
+    }
+    public Resposta criarEquipamento(String json) throws IOException, InterruptedException {
+        return postComResposta("/api/equipamentos", json);
+    }
+    public Resposta eliminarEquipamento(long id) throws IOException, InterruptedException {
+        return deleteComResposta("/api/equipamentos/" + id);
+    }
+    
+ // --- Manutenções ---
+    public String listarManutencoes() throws IOException, InterruptedException {
+        return get("/api/manutencoes");
+    }
+    public Resposta registarManutencao(long equipamentoId, java.util.UUID adminId, String json)
+            throws IOException, InterruptedException {
+        return postComResposta("/api/manutencoes/equipamento/" + equipamentoId
+                + "/utilizador/" + adminId, json);
+    }
+    public Resposta concluirManutencao(java.util.UUID id) throws IOException, InterruptedException {
+        return putComResposta("/api/manutencoes/" + id + "/concluir", "");
+    }
+    public Resposta eliminarManutencao(java.util.UUID id) throws IOException, InterruptedException {
+        return deleteComResposta("/api/manutencoes/" + id);
+    }
+
+
    
     public String listDiscounts() throws IOException, InterruptedException {
         return get("/api/descontos");
@@ -142,6 +195,7 @@ public class ApiService {
     public void validateReturn(String id, String json) throws IOException, InterruptedException {
         put("/devolucoes/" + id + "/validar", json, 200);
     }
+
 
   
     public record Resposta(int status, String corpo) {
@@ -186,5 +240,42 @@ public class ApiService {
         return "Não foi possível contactar a API em " + BASE_URL
                 + ". Confirma que está a correr.";
     }
+    
+    //RESERVAS E DEVOLUCOES -> João
+
+    public String listarReservas() throws IOException, InterruptedException {
+        return get("/reservas");
+    }
+
+    public void criarReserva(String json) throws IOException, InterruptedException {
+        post("/reservas", json);                       
+    }
+
+    public void reagendarReserva(String id, String json) throws IOException, InterruptedException {
+        put("/reservas/" + id + "/reagendar", json, 200);
+    }
+
+    public String buscarDevolucao(String id) throws IOException, InterruptedException {
+        return get("/devolucoes/" + id);
+    }
+
+    //a mesma coisa que o post(), mas devolve o corpo da resposta(o JSON da devolução criada)
+    public String criarDevolucao(String json) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + "/devolucoes"))
+                .timeout(Duration.ofSeconds(5))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .POST(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+
+        HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() != 201) {
+            throw new IOException("A API devolveu HTTP " + response.statusCode() + ".");
+        }
+        return response.body();
+    }
+    
+//>>>>>>> branch 'main' of https://github.com/anitafrancoo/LP2627_E9_C3.git
 
 }
