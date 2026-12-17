@@ -117,7 +117,60 @@ public class ApiService {
     public void criarEspaco(String espacoJson) throws IOException, InterruptedException {
         post("/api/espacos", espacoJson);
     }
+    // -- Equipamentos e Manutenções --
     
+    public Resposta putComResposta(String path, String json) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + path))
+                .timeout(Duration.ofSeconds(5))
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json")
+                .PUT(HttpRequest.BodyPublishers.ofString(json))
+                .build();
+        HttpResponse<String> r = client.send(request, HttpResponse.BodyHandlers.ofString());
+        return new Resposta(r.statusCode(), r.body());
+    }
+    
+    public Resposta deleteComResposta(String path) throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(BASE_URL + path))
+                .timeout(Duration.ofSeconds(5))
+                .header("Accept", "application/json")
+                .DELETE()
+                .build();
+        HttpResponse<String> r = client.send(request, HttpResponse.BodyHandlers.ofString());
+        return new Resposta(r.statusCode(), r.body());
+    }
+    
+ // --- Equipamentos ---
+    
+    public String listarEquipamentos() throws IOException, InterruptedException {
+        return get("/api/equipamentos");
+    }
+    public Resposta criarEquipamento(String json) throws IOException, InterruptedException {
+        return postComResposta("/api/equipamentos", json);
+    }
+    public Resposta eliminarEquipamento(long id) throws IOException, InterruptedException {
+        return deleteComResposta("/api/equipamentos/" + id);
+    }
+    
+ // --- Manutenções ---
+    public String listarManutencoes() throws IOException, InterruptedException {
+        return get("/api/manutencoes");
+    }
+    public Resposta registarManutencao(long equipamentoId, java.util.UUID adminId, String json)
+            throws IOException, InterruptedException {
+        return postComResposta("/api/manutencoes/equipamento/" + equipamentoId
+                + "/utilizador/" + adminId, json);
+    }
+    public Resposta concluirManutencao(java.util.UUID id) throws IOException, InterruptedException {
+        return putComResposta("/api/manutencoes/" + id + "/concluir", "");
+    }
+    public Resposta eliminarManutencao(java.util.UUID id) throws IOException, InterruptedException {
+        return deleteComResposta("/api/manutencoes/" + id);
+    }
+
+
    
     public String listDiscounts() throws IOException, InterruptedException {
         return get("/api/descontos");
