@@ -1,3 +1,4 @@
+
 package e9.c3.controller;
 
 import java.io.IOException;
@@ -21,7 +22,47 @@ public class MenuClienteController {
     @FXML
     private void initialize() {
         if (Sessao.estaAutenticado()) {
-            lblBemVindo.setText("Cliente: " + Sessao.getUtilizador().nome());
+            lblBemVindo.setText(
+                    "Cliente: " + Sessao.getUtilizador().nome());
+        }
+    }
+
+    @FXML
+    private void onAbrirAreaPessoal() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/area-pessoal-view.fxml"));
+
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle("Área pessoal");
+            stage.setScene(new Scene(root));
+            stage.initOwner(janela());
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.show();
+
+        } catch (IOException e) {
+            mostrarErro("Erro ao abrir a área pessoal", e.getMessage());
+        }
+    }
+
+    @FXML
+    private void onAbrirRecursosCliente() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/cliente-recursos-view.fxml"));
+
+            Stage stage = new Stage();
+            stage.setTitle("Recursos — Cliente");
+            stage.setScene(new Scene(loader.load()));
+            stage.initOwner(janela());
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.show();
+
+        } catch (IOException e) {
+            mostrarErro("Erro ao abrir a janela de recursos",
+                    e.getMessage());
         }
     }
 
@@ -29,8 +70,7 @@ public class MenuClienteController {
     private void onTerminarSessao() {
         try {
             FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/login-view.fxml")
-            );
+                    getClass().getResource("/login-view.fxml"));
 
             Parent root = loader.load();
 
@@ -43,37 +83,20 @@ public class MenuClienteController {
             ((Stage) janela()).close();
 
         } catch (IOException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.initOwner(janela());
-            alert.setHeaderText("Não foi possível abrir o login");
-            alert.setContentText(e.getMessage());
-            alert.showAndWait();
-        }
-    }
-    
-    @FXML
-    private void onAbrirRecursosCliente() {
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/cliente-recursos-view.fxml")
-            );
-            Stage stage = new Stage();
-            stage.setTitle("Recursos — Cliente");
-            stage.setScene(new Scene(loader.load()));
-            if (lblBemVindo.getScene() != null) {
-                stage.initOwner(lblBemVindo.getScene().getWindow());
-                stage.initModality(Modality.WINDOW_MODAL);
-            }
-            stage.show();
-        } catch (IOException e) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setHeaderText("Erro ao abrir a janela de recursos");
-            alert.setContentText(e.getMessage());
-            alert.showAndWait();
+            mostrarErro("Não foi possível abrir o login",
+                    e.getMessage());
         }
     }
 
     private Window janela() {
         return lblBemVindo.getScene().getWindow();
+    }
+
+    private void mostrarErro(String titulo, String mensagem) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.initOwner(janela());
+        alert.setHeaderText(titulo);
+        alert.setContentText(mensagem);
+        alert.showAndWait();
     }
 }
