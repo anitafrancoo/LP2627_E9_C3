@@ -112,6 +112,24 @@ public class MenuClienteController {
             mostrarErro("Erro ao abrir a reserva", e.getMessage());
         }
     }
+    
+    @FXML
+    private void onMinhasReservas() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/minhas-reservas-view.fxml"));
+
+            Stage stage = new Stage();
+            stage.setTitle("Minhas reservas");
+            stage.setScene(new Scene(loader.load()));
+            stage.initOwner(janela());
+            stage.initModality(Modality.WINDOW_MODAL);
+            stage.show();
+
+        } catch (IOException e) {
+            mostrarErro("Erro ao abrir as reservas", e.getMessage());
+        }
+    }
 
     private Window janela() {
         return lblBemVindo.getScene().getWindow();

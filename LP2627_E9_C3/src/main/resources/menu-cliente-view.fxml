@@ -29,6 +29,9 @@
                 
         <Button text="Reservar recurso"
         		onAction="#onReservarRecurso"/>
+        		
+        <Button text="Minhas reservas"
+        		onAction="#onMinhasReservas"/>
 
         <Button text="Terminar sessão"
                 onAction="#onTerminarSessao"/>
