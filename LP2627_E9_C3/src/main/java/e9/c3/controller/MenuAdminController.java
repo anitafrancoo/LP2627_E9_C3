@@ -78,4 +78,24 @@ public class MenuAdminController {
         return lblBemVindo.getScene().getWindow();
     }
     
+    //Manutenções
+    @FXML
+    private void onManutencoes() {
+        abrirJanela("/manutencao-view.fxml", "Manutenções");
+    }
+
+    private void abrirJanela(String caminho, String titulo) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(caminho));
+            Parent root = loader.load();
+
+            Stage stage = new Stage();
+            stage.setTitle(titulo);
+            stage.setScene(new Scene(root));
+            stage.show();
+
+        } catch (IOException e) {
+            mostrarErro("Não foi possível abrir o ecrã", e.getMessage());
+        }
+    }
 }
