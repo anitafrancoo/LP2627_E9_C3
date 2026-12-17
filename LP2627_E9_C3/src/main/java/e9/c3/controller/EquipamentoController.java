@@ -75,8 +75,8 @@ public class EquipamentoController {
         Task<List<EquipamentoDTO>> task = new Task<>() {
             @Override
             protected List<EquipamentoDTO> call() throws Exception {
-                String json = api.get("/api/equipamentos");
-                return objectMapper.readValue(json, new TypeReference<List<EquipamentoDTO>>() {});
+                return objectMapper.readValue(api.listarEquipamentos(),
+                        new TypeReference<List<EquipamentoDTO>>() {});
             }
         };
 
@@ -115,7 +115,7 @@ public class EquipamentoController {
             @Override
             protected ApiService.Resposta call() throws Exception {
                 String json = objectMapper.writeValueAsString(pedido);
-                return api.postComResposta("/api/equipamentos", json);
+                return api.criarEquipamento(json);
             }
         };
 
@@ -153,19 +153,28 @@ public class EquipamentoController {
         confirmacao.setContentText("Equipamento n.º " + sel.id());
         if (confirmacao.showAndWait().orElse(ButtonType.CANCEL) != ButtonType.OK) return;
 
-        Task<Void> task = new Task<>() {
+        Task<ApiService.Resposta> task = new Task<>() {
             @Override
-            protected Void call() throws Exception {
-                api.delete("/api/equipamentos/" + sel.id(), 204);
-                return null;
+            protected ApiService.Resposta call() throws Exception {
+                return api.eliminarEquipamento(sel.id());
             }
         };
 
-        task.setOnSucceeded(event -> onAtualizar());
+        task.setOnSucceeded(event -> {
+            ApiService.Resposta r = task.getValue();
+            if (!r.sucesso()) {
+                String extra = (r.status() == 500 || r.status() == 400)
+                        ? "\n(Um equipamento com manutenções associadas não pode ser eliminado.)"
+                        : "";
+                mostrarErro("Não foi possível eliminar o equipamento",
+                        ApiService.mensagemDeErro(r) + extra);
+                return;
+            }
+            onAtualizar();
+        });
 
-        task.setOnFailed(event -> mostrarErro("Não foi possível eliminar o equipamento",
-                textoErro(task.getException())
-                + "\n(Um equipamento com manutenções associadas não pode ser eliminado.)"));
+        task.setOnFailed(event -> mostrarErro("Sem ligação à API",
+                ApiService.mensagemSemLigacao(task.getException())));
 
         Thread worker = new Thread(task, "delete-equipamento");
         worker.setDaemon(true);
