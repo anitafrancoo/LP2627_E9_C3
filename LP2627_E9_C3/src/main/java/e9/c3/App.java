@@ -9,9 +9,13 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(App.class.getResource("/main-view.fxml"));
+
+        FXMLLoader loader = new FXMLLoader(
+            App.class.getResource("/login-view.fxml")
+        );
 
         Scene scene = new Scene(loader.load());
+
         stage.setTitle("LP2627 - Cliente JavaFX");
         stage.setScene(scene);
         stage.show();
