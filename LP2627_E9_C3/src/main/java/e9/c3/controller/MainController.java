@@ -8,20 +8,5 @@ import javafx.scene.control.TableView;
 
 
 public class MainController {
-
-    @FXML
-    private TableView<?> recursosTable;
-
-    @FXML
-    private void initialize() {
-        recursosTable.setColumnResizePolicy(
-                TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
-    }
-
-    @FXML
-    private void onListarRecursos() {
-        System.out.println("Botão Listar Recursos clicado.");
-    }
-    
     
 }

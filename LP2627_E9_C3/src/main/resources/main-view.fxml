@@ -10,17 +10,7 @@
       <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
          <Tab text="Discounts"><fx:include source="desconto-view.fxml"/></Tab>
          <Tab text="Fines"><fx:include source="multa-view.fxml"/></Tab>
-         <Tab text="Recursos">
-            <VBox>
-               <Button mnemonicParsing="false" onAction="#onListarRecursos" text="Listar Recursos"/>
-               <TableView fx:id="recursosTable" prefHeight="200.0" prefWidth="200.0">
-                  <columns>
-                     <TableColumn fx:id="idColumn" prefWidth="75.0" text="ID"/>
-                     <TableColumn fx:id="nomeColumn" prefWidth="75.0" text="Nome"/>
-                  </columns>
-               </TableView>
-            </VBox>
-         </Tab>
+         <Tab text="Recursos"><fx:include source="admin-recursos-view.fxml"/></Tab>
          <Tab text="Equipamentos"><fx:include source="equipamento-view.fxml"/></Tab>
          <Tab text="Reservas"><fx:include source="reserva-view.fxml"/></Tab>
       </TabPane>

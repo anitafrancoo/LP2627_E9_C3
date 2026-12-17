@@ -1,6 +1,7 @@
 package e9.c3.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import e9.c3.dto.EstadoRecurso;
 import e9.c3.dto.TipoEspaco;
 import e9.c3.service.ApiService;
 import java.util.LinkedHashMap;
@@ -90,6 +91,7 @@ public class EspacoFormController {
         payload.put("capacidade", capacidade);
         payload.put("localizacao", localizacao);
         payload.put("tipo", tipo);
+        payload.put("estado", EstadoRecurso.DISPONIVEL);
 
         Stage formStage = (Stage) nomeField.getScene().getWindow();
         formStage.setOnCloseRequest(event -> {
