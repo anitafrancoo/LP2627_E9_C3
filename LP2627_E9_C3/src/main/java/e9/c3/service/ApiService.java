@@ -13,22 +13,26 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class ApiService {
-
+	//O controller não reconhece caminhos URL
+	//O controller trata dos pedidos/eventos e APIService trata do HTTP
+	
+	
     private static final String BASE_URL = System.getProperty("api.url", "http://localhost:8080");
-    private final HttpClient client = HttpClient.newHttpClient();
+    private final HttpClient client = HttpClient.newHttpClient();	//objeto do java que envia pedidos HTTP.
 
-
-    public String get(String path) throws IOException, InterruptedException {
+    
+    public String get(String path) throws IOException, InterruptedException {	//pode falhar a ligação (IOException) e pode ser interrompido (InterruptedException)
         HttpRequest request = HttpRequest.newBuilder()
-                .uri(URI.create(BASE_URL + path))
-                .timeout(Duration.ofSeconds(5))
-                .header("Accept", "application/json")
-                .GET()
+                .uri(URI.create(BASE_URL + path))		//para onde envia o pedido 
+                .timeout(Duration.ofSeconds(5))			//tempo de espera
+                .header("Accept", "application/json")	//o formato aceite 
+                .GET()									//o tipo de pedido 
                 .build();
 
         HttpResponse<String> response =
-                client.send(request, HttpResponse.BodyHandlers.ofString());
-
+                client.send(request, HttpResponse.BodyHandlers.ofString());	//envia e espera pela resposta
+        		//indica que o corpo de resposta é para ser lido como texto 
+        
         if (response.statusCode() != 200) {
             throw new IOException("A API devolveu HTTP " + response.statusCode() + ".");
         }
@@ -45,8 +49,8 @@ public class ApiService {
                 .POST(HttpRequest.BodyPublishers.ofString(json))
                 .build();
 
-        HttpResponse<Void> response = client.send(request, HttpResponse.BodyHandlers.discarding());
-        if (response.statusCode() != 201) {
+        HttpResponse<Void> response = client.send(request, HttpResponse.BodyHandlers.discarding());	//ignora a resposta, só interessa o código
+        if (response.statusCode() != 201) {		//o POST espera sempre o código 201 (CREATED)
             throw new IOException("A API devolveu HTTP " + response.statusCode() + ".");
         }
     }
@@ -96,6 +100,40 @@ public class ApiService {
         }
     }
     
+    //serve apenas para guardar dados 
+    public record Resposta(int status, String corpo) {
+        public boolean sucesso() {
+            return status >= 200 && status < 300;
+        }
+    }
+    
+    // mensagem da api para o utilizador se existir
+    public static String mensagemDeErro(Resposta resposta) {
+        try {
+            JsonNode no = new ObjectMapper().readTree(resposta.corpo());
+            if (no.hasNonNull("message") && !no.get("message").asText().isBlank()) {
+                return no.get("message").asText();
+            }
+        } catch (Exception e) {
+        }
+        return switch (resposta.status()) {
+        case 400 -> "Pedido inválido ou operação não permitida.";
+        case 403 -> "Sem permissão para esta operação.";
+        case 404 -> "Registo não encontrado.";
+        case 500 -> "Erro interno da API (ex.: o registo está associado a outros dados).";
+        default -> "A API devolveu HTTP " + resposta.status() + ".";
+    };
+    }
+
+    //quando nem chegou a haver resposta
+    //não chegou a contactar a API e em que endereço; api desligada / timeout
+    public static String mensagemSemLigacao(Throwable erro) {
+        return "Não foi possível contactar a API em " + BASE_URL
+                + ". Confirma que está a correr.";
+    }
+    
+    
+    
     public String pesquisarRecursos(String termo) throws IOException, InterruptedException {
     	//codificar o termo para nao partir se existirem caracteres especiais
         String termoCodificado = URLEncoder.encode(termo, StandardCharsets.UTF_8);
@@ -117,6 +155,7 @@ public class ApiService {
     public void criarEspaco(String espacoJson) throws IOException, InterruptedException {
         post("/api/espacos", espacoJson);
     }
+    
     // -- Equipamentos e Manutenções --
     
     public Resposta putComResposta(String path, String json) throws IOException, InterruptedException {
@@ -142,7 +181,7 @@ public class ApiService {
         return new Resposta(r.statusCode(), r.body());
     }
     
- // --- Equipamentos ---
+    // --- Equipamentos ---
     
     public String listarEquipamentos() throws IOException, InterruptedException {
         return get("/api/equipamentos");
@@ -154,18 +193,24 @@ public class ApiService {
         return deleteComResposta("/api/equipamentos/" + id);
     }
     
- // --- Manutenções ---
+    // --- Manutenções ---
+    
+    //serve apenas como atalho para construir o caminho certo; e chama método genérico
     public String listarManutencoes() throws IOException, InterruptedException {
         return get("/api/manutencoes");
     }
+    
     public Resposta registarManutencao(long equipamentoId, java.util.UUID adminId, String json)
             throws IOException, InterruptedException {
         return postComResposta("/api/manutencoes/equipamento/" + equipamentoId
                 + "/utilizador/" + adminId, json);
     }
+    
+    //serve apenas como atalho para construir o caminho certo; e chama método genérico
     public Resposta concluirManutencao(java.util.UUID id) throws IOException, InterruptedException {
         return putComResposta("/api/manutencoes/" + id + "/concluir", "");
     }
+    
     public Resposta eliminarManutencao(java.util.UUID id) throws IOException, InterruptedException {
         return deleteComResposta("/api/manutencoes/" + id);
     }
@@ -195,14 +240,9 @@ public class ApiService {
     public void validateReturn(String id, String json) throws IOException, InterruptedException {
         put("/devolucoes/" + id + "/validar", json, 200);
     }
-
-
-  
-    public record Resposta(int status, String corpo) {
-        public boolean sucesso() {
-            return status >= 200 && status < 300;
-        }
-    }
+    
+    
+    
 
     public Resposta postComResposta(String path, String json) throws IOException, InterruptedException {
         HttpRequest request = HttpRequest.newBuilder()
@@ -217,29 +257,6 @@ public class ApiService {
         return new Resposta(response.statusCode(), response.body());
     }
 
-    // mensagem da api para o utilizador se existir
-    public static String mensagemDeErro(Resposta resposta) {
-        try {
-            JsonNode no = new ObjectMapper().readTree(resposta.corpo());
-            if (no.hasNonNull("message") && !no.get("message").asText().isBlank()) {
-                return no.get("message").asText();
-            }
-        } catch (Exception e) {
-        }
-        return switch (resposta.status()) {
-        case 400 -> "Pedido inválido ou operação não permitida.";
-        case 403 -> "Sem permissão para esta operação.";
-        case 404 -> "Registo não encontrado.";
-        case 500 -> "Erro interno da API (ex.: o registo está associado a outros dados).";
-        default -> "A API devolveu HTTP " + resposta.status() + ".";
-    };
-    }
-
-    // quando nem chegou a haver resposta, api desligada / timeout
-    public static String mensagemSemLigacao(Throwable erro) {
-        return "Não foi possível contactar a API em " + BASE_URL
-                + ". Confirma que está a correr.";
-    }
     
     //RESERVAS E DEVOLUCOES -> João
 

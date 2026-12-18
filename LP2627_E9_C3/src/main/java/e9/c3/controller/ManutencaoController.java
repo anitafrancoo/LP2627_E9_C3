@@ -67,7 +67,7 @@ public class ManutencaoController {
             .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
     private Map<Long, String> nomes = new HashMap<>();
 
-    // resultado dos dois GET feitos em conjunto
+    //dos dois GET feitos em conjunto
     private record Dados(List<ManutencaoDTO> manutencoes, List<EquipamentoDTO> equipamentos) {}
     
     
@@ -97,7 +97,7 @@ public class ManutencaoController {
 
         inicioPicker.setValue(LocalDate.now());
 
-        // concluir só em manutenções em curso; eliminar só em concluídas (regra da API)
+        //concluir só em manutenções em curso; eliminar só em concluídas (regra da API)
         manutencoesTable.getSelectionModel().selectedItemProperty()
                 .addListener((obs, antes, sel) -> atualizarBotoes(sel));
         atualizarBotoes(null);
@@ -111,6 +111,11 @@ public class ManutencaoController {
     }
     
     // GET /api/manutencoes  +  GET /api/equipamentos
+    /**
+     * Método que serve para atualizar as tabelas, tanto a das manutenções
+     * como a dos equipamentos 
+     * Mostra as novas manutenções criadas e altera/atualiza o estado do equipamento
+     */
     @FXML
     private void onAtualizar() {
         Task<Dados> task = new Task<>() {
@@ -148,6 +153,12 @@ public class ManutencaoController {
     }
     
     // POST /api/manutencoes/equipamento/{id}/utilizador/{adminId}
+    /**
+     * Método que permite ao administrador registar uma manutenção 
+     * Após o administrador selecionar essa opção o FXMLLoader chama este método
+     * Faz a validação dos campos, e caso exista um erro, devolve logo o erro 
+     * e nem chega a comunicar com a API
+     */
     @FXML
     private void onRegistar() {
         EquipamentoDTO equipamento = equipamentoCombo.getValue();
@@ -184,7 +195,8 @@ public class ManutencaoController {
                 return;
             }
         }
-
+        
+        //É aqui que são colocados os dados do formulário. O método cria-o, depois da validação dos dados
         ManutencaoRequest pedido = new ManutencaoRequest(
                 inicio,
                 prevista,
@@ -194,12 +206,18 @@ public class ManutencaoController {
 
         long equipamentoId = equipamento.id();
         java.util.UUID adminId = Sessao.getUtilizador().id();
-
+        
+        //Serve para o pedido correr noutro thread e a janela main não ficar congelada
         Task<ApiService.Resposta> task = new Task<>() {
             @Override
             protected ApiService.Resposta call() throws Exception {
-                String json = objectMapper.writeValueAsString(pedido);
-                return api.registarManutencao(equipamentoId, adminId, json);
+                String json = objectMapper.writeValueAsString(pedido);	//o objectMapper converte o pedido em JSON
+                return api.registarManutencao(equipamentoId, adminId, json);	
+                //o objeto "api" do tipo Api.Service, monta o caminho 
+                //constroí um HttpRequest POST 
+                //recebe no ManutencaoController, que passa ao service para a validação dos dados
+                //passa pelo repository para aceder à base de dados, e guardá-los
+                //responde à api com 201 caso tenha sido bem sucedido 
             }
         };
 
@@ -212,6 +230,7 @@ public class ManutencaoController {
             }
             limparFormulario();
             onAtualizar();
+            //se for bem sucedido, limpa os campos e atualiza a lista de manutenções e os equipamentos disponíveis 
         });
 
         task.setOnFailed(event -> {
@@ -226,6 +245,10 @@ public class ManutencaoController {
     }
     
     // PUT /api/manutencoes/{id}/concluir
+    /**
+     * Método que permite marcar como concluída uma manutenção
+     * confirmar() - apresenta uma mensagem para pedir a confirmação do administrador 
+     */
     @FXML
     private void onConcluir() {
         ManutencaoDTO sel = manutencoesTable.getSelectionModel().getSelectedItem();
@@ -258,6 +281,10 @@ public class ManutencaoController {
     }
     
     // DELETE /api/manutencoes/{id}
+    /**
+     * Método para eliminar uma manutenção
+     * Só aquelas que já estão concluídas 
+     */
     @FXML
     private void onEliminar() {
         ManutencaoDTO sel = manutencoesTable.getSelectionModel().getSelectedItem();
@@ -292,7 +319,8 @@ public class ManutencaoController {
         worker.setDaemon(true);
         worker.start();
     }
-
+    
+    //Método auxiliar, apenas para repôr/limpar os campos (exemplo, a data passa a ser a atual)
     private void limparFormulario() {
         equipamentoCombo.setValue(null);
         motivoArea.clear();
@@ -302,6 +330,7 @@ public class ManutencaoController {
         observacoesArea.clear();
     }
 
+    
     private boolean confirmar(String cabecalho, String mensagem) {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
         alert.initOwner(janela());

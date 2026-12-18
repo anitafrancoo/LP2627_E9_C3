@@ -1,54 +1,76 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
 
-
-<VBox spacing="10" prefWidth="900" prefHeight="680"
-      xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="e9.c3.controller.ManutencaoController">
-   <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+<VBox prefHeight="680" prefWidth="900" spacing="10" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="e9.c3.controller.ManutencaoController">
+   <padding><Insets bottom="15" left="15" right="15" top="15" /></padding>
 
    <GridPane hgap="10" vgap="8">
-      <Label text="Equipamento *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-      <ComboBox fx:id="equipamentoCombo" prefWidth="320" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+      <Label text="Equipamento *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+      <ComboBox fx:id="equipamentoCombo" prefWidth="320" GridPane.columnIndex="1" GridPane.rowIndex="0" />
 
-      <Label text="Motivo *" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-      <TextArea fx:id="motivoArea" prefRowCount="2" prefWidth="320" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+      <Label text="Motivo *" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+      <TextArea fx:id="motivoArea" prefRowCount="2" prefWidth="320" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-      <Label text="Data de início *" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-      <DatePicker fx:id="inicioPicker" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+      <Label text="Data de início *" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+      <DatePicker fx:id="inicioPicker" GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-      <Label text="Conclusão prevista" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-      <DatePicker fx:id="previstaPicker" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+      <Label text="Conclusão prevista" GridPane.rowIndex="3" />
+      <DatePicker fx:id="previstaPicker" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-      <Label text="Custo (€)" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
-      <TextField fx:id="custoField" promptText="0" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+      <Label text="Custo (€)" GridPane.rowIndex="4" />
+      <TextField fx:id="custoField" promptText="0" GridPane.columnIndex="1" GridPane.rowIndex="4" />
 
-      <Label text="Observações" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
-      <TextArea fx:id="observacoesArea" prefRowCount="2" prefWidth="320" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+      <Label text="Observações" GridPane.rowIndex="5" />
+      <TextArea fx:id="observacoesArea" prefRowCount="2" prefWidth="320" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+      <columnConstraints>
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+         <ColumnConstraints />
+      </columnConstraints>
+      <rowConstraints>
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+         <RowConstraints />
+      </rowConstraints>
    </GridPane>
 
-   <Button fx:id="registarButton" text="Registar manutenção" onAction="#onRegistar"/>
+   <Button fx:id="registarButton" onAction="#onRegistar" text="Registar manutenção" />
 
-   <Label text="Manutenções registadas" style="-fx-font-weight: bold;"/>
+   <Label style="-fx-font-weight: bold;" text="Manutenções registadas" />
 
    <TableView fx:id="manutencoesTable" VBox.vgrow="ALWAYS">
       <columns>
-         <TableColumn fx:id="equipamentoColumn" text="Equipamento" prefWidth="140"/>
-         <TableColumn fx:id="inicioColumn" text="Início" prefWidth="95"/>
-         <TableColumn fx:id="previstaColumn" text="Prevista" prefWidth="95"/>
-         <TableColumn fx:id="fimColumn" text="Fim" prefWidth="95"/>
-         <TableColumn fx:id="motivoColumn" text="Motivo" prefWidth="230"/>
-         <TableColumn fx:id="custoColumn" text="Custo" prefWidth="80"/>
-         <TableColumn fx:id="situacaoColumn" text="Situação" prefWidth="100"/>
+         <TableColumn fx:id="equipamentoColumn" prefWidth="140" text="Equipamento" />
+         <TableColumn fx:id="inicioColumn" prefWidth="95" text="Início" />
+         <TableColumn fx:id="previstaColumn" prefWidth="95" text="Prevista" />
+         <TableColumn fx:id="fimColumn" prefWidth="95" text="Fim" />
+         <TableColumn fx:id="motivoColumn" prefWidth="230" text="Motivo" />
+         <TableColumn fx:id="custoColumn" prefWidth="80" text="Custo" />
+         <TableColumn fx:id="situacaoColumn" prefWidth="100" text="Situação" />
       </columns>
    </TableView>
 
    <HBox spacing="10">
-      <Button text="Atualizar lista" onAction="#onAtualizar"/>
-      <Button fx:id="concluirButton" text="Marcar como concluída" onAction="#onConcluir"/>
-      <Button fx:id="eliminarButton" text="Eliminar concluída" onAction="#onEliminar"/>
+      <Button onAction="#onAtualizar" text="Atualizar lista" />
+      <Button fx:id="concluirButton" onAction="#onConcluir" text="Marcar como concluída" />
+      <Button fx:id="eliminarButton" onAction="#onEliminar" text="Eliminar concluída" />
    </HBox>
 </VBox>
